@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.xiasihao1437/axis-arcade-mcp",
+  "title": "Axis Arcade",
+  "description": "Make HTML5 games with AI and publish them on Axis Arcade: template, GameSDK, checks, upload, review.",
+  "websiteUrl": "https://www.xykao.com/developers/",
+  "repository": {
+    "url": "https://github.com/xiasihao1437/axis-arcade-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.xykao.com/mcp"
+    }
+  ]
+}

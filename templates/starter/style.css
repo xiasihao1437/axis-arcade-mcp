@@ -1,0 +1,32 @@
+/* Fills any frame size; the canvas is resized in game.js (devicePixelRatio aware). */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1030; color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; width: 100vw; height: 100vh; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 22px; background: rgba(255,255,255,.14); color: #fff; }
+button.primary { background: #ffd54a; color: #1a1a2e; font-weight: 700; font-size: 1.15em; padding: 12px 34px; }
+button.link { background: none; color: #8fd3ff; text-decoration: underline; padding: 4px; }
+button.icon { width: 40px; height: 40px; padding: 0; border-radius: 50%; background: rgba(0,0,0,.35); font-weight: 700; }
+#hud { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center;
+  padding: max(8px, env(safe-area-inset-top)) 12px 0; font-size: 22px; font-weight: 800; pointer-events: none; }
+#hud button { pointer-events: auto; margin-left: 6px; }
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,8,25,.62); overflow: auto; }
+.overlay[hidden], [hidden] { display: none !important; }
+.card { text-align: center; padding: 20px 26px; max-width: min(92vw, 440px); }
+h1 { margin: 0 0 6px; font-size: clamp(28px, 7vw, 46px); letter-spacing: .02em; color: #ffd54a; }
+.big { font-size: 40px; font-weight: 800; }
+.buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.small { font-size: 13px; opacity: .75; margin-top: 14px; }
+#board { text-align: left; margin: 8px auto 0; padding-left: 26px; max-width: 260px; font-size: 14px; }
+#board li.me { color: #ffd54a; font-weight: 700; }
+.bar { width: 50vw; height: 8px; border-radius: 4px; background: rgba(255,255,255,.15); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #4fc3f7; transition: width .2s; }
+/* phones held sideways: only ~390px of height, keep the menu compact */
+@media (max-height: 520px) {
+  .card { padding: 8px 16px; }
+  h1 { font-size: 26px; margin-bottom: 2px; }
+  .big { font-size: 28px; }
+  #board { display: none; }
+  .buttons { margin-top: 8px; }
+  .small { margin-top: 6px; }
+}

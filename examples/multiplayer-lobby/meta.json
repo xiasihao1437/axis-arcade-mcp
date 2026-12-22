@@ -1,0 +1,18 @@
+{
+  "title": { "en": "Pong Duel", "zh": "对决乒乓" },
+  "description": {
+    "en": "<p>A fast one-on-one paddle duel. Return the ball, aim with the edge of your paddle and push the rally until your opponent misses.</p><p>Play online through quick match, a private room with an invite link, or a room code, then call a rematch in the same room. No one online? Play against the computer.</p>",
+    "zh": "<p>节奏紧凑的一对一乒乓对决。接住来球，用球拍边缘打出角度，一直拉锯到对手漏接为止。</p><p>可以快速匹配、开私人房间发邀请链接，或输入房间码联机，打完在同一个房间再来一局。没人在线时也可以和电脑对战。</p>"
+  },
+  "instructions": {
+    "en": "Move your paddle with the mouse, your finger, W/S or the arrow keys.\nHit the ball past your opponent to score.\nThe first player to 5 points wins.",
+    "zh": "用鼠标、手指、W/S 或方向键移动球拍。\n把球打过对手即可得分。\n先得 5 分的一方获胜。"
+  },
+  "category": "Multiplayer",
+  "tags": ["multiplayer", "pong", "sports", "1v1"],
+  "engine": "HTML5",
+  "mobile": true,
+  "orientation": "landscape",
+  "width": 16,
+  "height": 9
+}

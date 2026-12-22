@@ -1,0 +1,20 @@
+{
+  "title": { "en": "Tap Catcher", "zh": "接星星" },
+  "description": {
+    "en": "<p>Stars fall from the night sky and your basket is the only thing that can catch them. Slide left and right to grab every star before it hits the ground.</p><p>You can miss three stars per round, and the pace keeps rising. Your best score and your total stars go on the leaderboards, and you can open the board at any time with the trophy button.</p>",
+    "zh": "<p>星星从夜空中落下，只有你的篮子能接住它们。左右移动，在星星落地前把它们一一接住。</p><p>每局可以漏接三颗星星，节奏会越来越快。最高分和累计接住的星星数都会进入排行榜，随时点奖杯按钮就能查看。</p>"
+  },
+  "instructions": {
+    "en": "Move the basket with the mouse, your finger or the arrow keys.\nCatch the falling stars to score.\nThe round ends after you miss three stars.",
+    "zh": "用鼠标、手指或方向键移动篮子。\n接住落下的星星得分。\n漏接三颗星星后本局结束。"
+  },
+  "category": "Casual",
+  "tags": ["casual", "arcade", "catch", "one-button"],
+  "engine": "HTML5",
+  "mobile": true,
+  "orientation": "any",
+  "width": 16,
+  "height": 9,
+  "cover": "cover.svg",
+  "leaderboards": { "score": "desc" }
+}

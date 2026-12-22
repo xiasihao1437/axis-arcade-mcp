@@ -1,0 +1,20 @@
+{
+  "title": { "en": "Star Dodger", "zh": "星际躲避" },
+  "description": {
+    "en": "<p>Steer your little ship through an endless rain of space rocks. The longer you survive, the faster they fall. Beat your best time and climb the leaderboard.</p>",
+    "zh": "<p>驾驶小飞船穿过无尽的陨石雨。坚持得越久，陨石落得越快。刷新你的最好成绩，冲上排行榜！</p>"
+  },
+  "instructions": {
+    "en": "Drag or tap the left / right side of the screen to steer.\nOn a keyboard use the arrow keys or A / D.\nPress P to pause.",
+    "zh": "拖动或点击屏幕左右两侧控制飞船。\n键盘用方向键或 A / D。\n按 P 暂停。"
+  },
+  "category": "Casual",
+  "tags": ["arcade", "space", "dodge"],
+  "engine": "HTML5",
+  "mobile": true,
+  "orientation": "any",
+  "width": 16,
+  "height": 9,
+  "cover": "cover.png",
+  "icon": "icon.png"
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Star Dodger</title>
+<link rel="stylesheet" href="style.css">
+<!-- GameSDK: always this exact relative-to-site address; the site serves it.
+     Opened on its own (file://) the game falls back to a small offline stub in game.js. -->
+<script src="/sdk/v1/gamesdk.js"></script>
+<!-- Using an engine? Load the site-hosted copy (shared by every game, cached for a year) instead of bundling it:
+     <script src="/sdk/engines/phaser/3.90.0/phaser.min.js"></script>      Phaser 4: /sdk/engines/phaser/4.2.1/phaser.min.js
+     <script src="/sdk/engines/pixi/8.23.0/pixi.min.js"></script>          PixiJS 7: /sdk/engines/pixi/7.4.3/pixi.min.js
+     Three.js (ES modules): <script type="importmap">{"imports":{"three":"/sdk/engines/three/0.187.0/three.module.js","three/addons/":"/sdk/engines/three/0.187.0/addons/"}}</script>
+     Full list: /sdk/engines/index.json -->
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" hidden>
+  <span id="score">0</span>
+  <span class="hud-buttons">
+    <button id="pauseBtn" class="icon" type="button" aria-label="Pause">II</button>
+    <button id="muteBtn" class="icon" type="button" aria-label="Mute">&#9835;</button>
+  </span>
+</div>
+
+<!-- start / pause / result screen (one panel, filled by game.js) -->
+<div id="panel" class="overlay">
+  <div class="card">
+    <h1 id="title">Star Dodger</h1>
+    <p id="subtitle"></p>
+    <div id="result" hidden>
+      <div id="finalScore" class="big"></div>
+      <div id="rank"></div>
+      <ol id="board"></ol>
+      <button id="loginBtn" class="link" type="button" hidden></button>
+    </div>
+    <div class="buttons">
+      <button id="playBtn" class="primary" type="button">Play</button>
+      <button id="reviveBtn" type="button" hidden></button>
+    </div>
+    <p id="help" class="small"></p>
+  </div>
+</div>
+
+<div id="loading" class="overlay"><div class="bar"><i id="loadBar"></i></div></div>
+
+<script src="game.js"></script>
+</body>
+</html>

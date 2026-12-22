@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tap Catcher</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2a4e; font-family: system-ui, sans-serif; color: #fff; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #ui { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  #ui .box { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(360px, 90vw); }
+  #board { pointer-events: auto; }
+  #board:empty { display: none; }
+  #start { pointer-events: auto; font-size: 20px; padding: 12px 28px; border: 0; border-radius: 999px; background: #ffd54a; color: #222; font-weight: 700; cursor: pointer; }
+  #hud { position: fixed; left: 12px; top: 10px; font-size: 20px; font-weight: 700; }
+  #lb { position: fixed; right: 54px; top: 8px; }
+  #mute { position: fixed; right: 10px; top: 8px; background: rgba(0,0,0,.3); border: 0; color: #fff; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
+</style>
+<!-- 1. load the SDK before the game code (the site serves it at /sdk/v1/gamesdk.js) -->
+<script src="/sdk/v1/gamesdk.js"></script>
+<!-- 8. the official in-game leaderboard (🏆 button, board tabs, log-in hint for guests) -->
+<script src="/sdk/v1/lb.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">0</div>
+<button id="mute" type="button">🔊</button>
+<div id="lb"></div>
+<!-- 8. the result screen: the official board shows this round's top 5 here -->
+<div id="ui"><div class="box"><button id="start" type="button">Play</button><div id="board"></div></div></div>
+<script src="game.js"></script>
+</body>
+</html>

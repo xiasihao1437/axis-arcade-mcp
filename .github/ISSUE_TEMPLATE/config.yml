@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Integration guide (GameSDK, review rules)
+    url: https://www.xykao.com/sdk/v1/README.md?lang=en
+    about: Read the full integration standard first.
+  - name: Developer portal
+    url: https://www.xykao.com/developer/
+    about: Account, API keys, your games and review notes.

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pong Duel</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1530; font-family: system-ui, sans-serif; color: #fff; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #ui { position: fixed; inset: 0; display: none; place-items: center; background: rgba(5, 10, 25, .55); }
+  #ui .box { text-align: center; padding: 20px 26px; border-radius: 16px; background: rgba(20, 28, 50, .9); }
+  #ui h1 { margin: 0 0 6px; font-size: 30px; }
+  #ui p { margin: 0 0 14px; opacity: .75; }
+  #ui button { display: block; width: 220px; margin: 8px auto 0; font: 700 17px system-ui, sans-serif; padding: 11px; border: 0; border-radius: 12px; cursor: pointer; background: #ffd54a; color: #222; }
+  #ui button.alt { background: rgba(255, 255, 255, .12); color: #fff; }
+</style>
+<!-- 1. GameSDK, then the official lobby (menu, rooms, invite links, start handshake) and the sync helpers -->
+<script src="/sdk/v1/gamesdk.js"></script>
+<script src="/sdk/v1/lobby.js"></script>
+<script src="/sdk/v1/mpsync.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui"><div class="box"><h1 id="t"></h1><p id="m"></p><div id="b"></div></div></div>
+<script src="game.js"></script>
+</body>
+</html>
