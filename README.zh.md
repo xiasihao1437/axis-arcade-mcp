@@ -1,35 +1,47 @@
-# Axis Arcade MCP：用 AI 一句话做 HTML5 游戏并发布
+# Axis Arcade MCP：零门槛创造你心目中的游戏
 
 [![test](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-remote%20%2B%20stdio-6E56CF)](https://modelcontextprotocol.io)
 [![Play games](https://img.shields.io/badge/play-www.xykao.com-ff6a00)](https://www.xykao.com)
 
-**[Axis Arcade](https://www.xykao.com)**（免费 HTML5 小游戏网站 + 开发者平台）的 [MCP](https://modelcontextprotocol.io) 服务。
-把它接到 Claude、Cursor、Trae（可选豆包模型）、Gemini CLI、Codex、Windsurf、Cline 或 VS Code，说一句话：
+> **你负责想象，AI 负责实现。**
+>
+> 不会写代码？没关系。没有美术？没关系。没装过游戏引擎？更没关系。
+> 说一句你想玩的游戏，几分钟后，它就是一个能发给朋友的真实链接。
 
-> “做一个躲避陨石的小游戏，接上排行榜，发布到 Axis Arcade。”
+**[▶ 现在就试：免注册，一句话开做](https://www.xykao.com/developers/)** · [看看大家做的游戏](https://www.xykao.com) · [English](README.md)
 
-AI 会做出游戏、接入平台的 GameSDK（排行榜、多人联机、存档、暂停 / 静音），按审核规则自查、上传，然后给你一个马上能玩的链接。满意后提交审核，通过后就在 [www.xykao.com](https://www.xykao.com) 上线给玩家玩。
+## 一句话，就是一款游戏
 
-**[▶ 免注册马上试试](https://www.xykao.com/developers/)** · [玩游戏](https://www.xykao.com) · [开发者后台](https://www.xykao.com/developer/) · [接入文档](https://www.xykao.com/sdk/v1/README.md?lang=zh) · [English](README.md)
+> “做一个躲陨石的太空小游戏，越躲越快，带全球排行榜。”
+>
+> “我想要一个双人对战的贪吃蛇，能邀请朋友进房间。”
+>
+> “给我女儿做个识字配对游戏，卡通风格。”
 
-## 为什么用它
+说完这一句，剩下的交给 AI：设计玩法 → 写代码 → 接上排行榜、联机、存档 → 自己检查 → 上传 → 把试玩链接递给你。
 
-- **一次对话，从想法到可玩链接**：不用装引擎、不用构建。AI 拿到起始模板、完整接入文档，自动检查会明确告诉它哪里要改。
-- **平台功能直接用**：排行榜、带房间和再来一局的多人大厅、云存档、带关卡漏斗的游玩分析；暂停、静音、语言由网站统一处理。
-- **真实玩家**：审核通过的游戏在 Axis Arcade 上架，有商店页、封面、精彩片段和多语言翻译。
-- **几乎所有 AI 工具都能接**：远程 MCP（Streamable HTTP，OAuth 或 API 密钥）或本地 stdio 包。
+你要做的只有：玩一玩，然后告诉它“再难一点”“换个配色”“加个 Boss”。改到你满意为止。
 
-## 快速开始（免注册）
+## 为什么在这里做
+
+- **零门槛**：不装引擎、不懂代码、不用注册。打开网页，复制一句话，粘给 AI，就开始了。
+- **是真游戏，不是 Demo**：全球排行榜、多人联机房间、云存档、暂停 / 静音，平台全包了，AI 一行代码就接上。
+- **想法真的能上线**：满意了就提交审核，通过后在 [Axis Arcade](https://www.xykao.com) 上架，有自己的游戏主页、封面和精彩片段，让玩家来玩、来冲榜。
+- **你常用的 AI 都能接**：Claude、ChatGPT、Cursor、Trae（豆包）、Gemini CLI、Codex、Windsurf、Cline、VS Code……
+- **完全免费**。
+
+## 三步开始（免注册）
 
 1. 打开 **[www.xykao.com/developers](https://www.xykao.com/developers/)**，点 **Start creating（开始创作）**。
-2. 把复制的指令粘贴到你的 AI 工具里。指令里已带专属连接，不用注册、不用配置密钥。
-3. AI 做完会给你两个链接：**马上试玩**，和**我的作品**（在那里注册后就能提交审核）。
+2. 把复制好的那段话粘贴给你的 AI，再说出你想玩什么。
+3. 拿到两个链接：**马上试玩**，和**我的作品**。想上架时注册一下，作品自动转进你的账号，AI 里的连接不用换。
 
-免注册做的游戏只有你自己能看到。注册或登录后自动转到你的账号，AI 里的连接不用换。
+> 还没想好做什么？直接问 AI：“给我出 5 个好玩的小游戏点子。”
 
-## 用账号接入
+## 进阶：用账号接入你的 AI 工具
+
 
 在 **[www.xykao.com/developer](https://www.xykao.com/developer/)** 注册（邮箱、Google 或 GitHub）。网页版 AI 用 OAuth 登录授权即可；其他工具在开发者后台 **API 密钥** 里创建密钥（形如 `gk_…`，只显示一次）。
 
@@ -197,7 +209,7 @@ npm test                 # 单元测试 + 对假站点的 MCP 测试，不联网
 AXIS_E2E_SITE=http://127.0.0.1:8502 AXIS_E2E_KEY_FILE=/path/to/key.txt node --test test/e2e.test.js
 ```
 
-欢迎贡献，见 [CONTRIBUTING.md](CONTRIBUTING.md)。如果它帮你发布了游戏，点个 ⭐ 能让更多开发者发现它。
+欢迎贡献，见 [CONTRIBUTING.md](CONTRIBUTING.md)。如果它帮你把想法变成了游戏，点个 ⭐，让下一个有想法的人也能找到它。
 
 ## 许可证
 

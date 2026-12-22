@@ -1,35 +1,47 @@
-# Axis Arcade MCP: make and publish HTML5 games with AI
+# Axis Arcade MCP: create the game you've always imagined, zero barrier
 
 [![test](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-remote%20%2B%20stdio-6E56CF)](https://modelcontextprotocol.io)
 [![Play games](https://img.shields.io/badge/play-www.xykao.com-ff6a00)](https://www.xykao.com)
 
-The [MCP](https://modelcontextprotocol.io) server of **[Axis Arcade](https://www.xykao.com)**, a free HTML5 game site with a developer platform.
-Connect it to Claude, Cursor, Trae, Gemini CLI, Codex, Windsurf, Cline or VS Code and say one sentence:
+> **You imagine it. AI builds it.**
+>
+> Can't code? Fine. No artist? Fine. Never touched a game engine? Even better.
+> Say one sentence about the game you want to play, and minutes later it's a real link you can send to your friends.
 
-> "Make a space-dodging mini game with a leaderboard and publish it on Axis Arcade."
+**[▶ Try it now: no sign-up, one sentence](https://www.xykao.com/developers/)** · [See what people have made](https://www.xykao.com) · [中文说明](README.zh.md)
 
-Your AI builds the game, adds the platform's GameSDK (leaderboards, multiplayer, saves, pause / mute), checks it against the review rules, uploads it and gives you a link to play it. When it is ready, submit it for review and it goes live on [www.xykao.com](https://www.xykao.com) for players.
+## One sentence is a game
 
-**[▶ Try it now, no sign-up](https://www.xykao.com/developers/)** · [Play games](https://www.xykao.com) · [Developer portal](https://www.xykao.com/developer/) · [Integration guide](https://www.xykao.com/sdk/v1/README.md?lang=en) · [中文说明](README.zh.md)
+> "A space game where you dodge meteors that keep getting faster, with a global leaderboard."
+>
+> "A two-player snake battle where I can invite a friend into a room."
+>
+> "A cartoon word-matching game for my daughter."
 
-## Why use it
+After that one sentence, the AI does the rest: designs the gameplay → writes the code → adds leaderboards, multiplayer and saves → checks its own work → uploads it → hands you a link to play.
 
-- **One conversation from idea to a playable link.** No engine to install, no build step. The AI gets a starter template, the full integration guide and an automatic check that tells it exactly what to fix.
-- **Platform features for free.** Leaderboards, a ready-made multiplayer lobby with rooms and rematches, cloud saves, play analytics with a level funnel, and pause / mute / language handled by the site.
-- **A real audience.** Approved games are listed on Axis Arcade with a store page, cover, highlight clip and translations.
-- **Works with almost any AI tool.** Remote MCP (Streamable HTTP, OAuth or API key) or a local stdio package.
+All you do is play it and say "make it harder", "change the colors", "add a boss". Keep going until it's the game you had in mind.
 
-## Quick start (no sign-up)
+## Why build it here
+
+- **Zero barrier**: no engine, no coding, no sign-up. Open a page, copy one line, paste it into your AI, and you're making a game.
+- **Real games, not demos**: global leaderboards, multiplayer rooms, cloud saves, pause / mute. The platform handles it all; the AI wires it up in one line.
+- **Your idea goes live**: when you're happy, submit it. Once approved it's published on [Axis Arcade](https://www.xykao.com) with its own page, cover and highlight clip, for players to play and chase high scores.
+- **Works with the AI you already use**: Claude, ChatGPT, Cursor, Trae, Gemini CLI, Codex, Windsurf, Cline, VS Code …
+- **Completely free.**
+
+## Start in three steps (no sign-up)
 
 1. Open **[www.xykao.com/developers](https://www.xykao.com/developers/)** and click **Start creating**.
-2. Paste the copied instruction into your AI tool. It contains a personal connection, so no account or key setup is needed.
-3. The AI makes the game and gives you two links: **play it now**, and **my games**, where you can sign up and submit it for review.
+2. Paste the copied text into your AI and tell it what you want to play.
+3. Get two links: **play it now**, and **my games**. When you want to publish, sign up and your games move into your account; the AI connection keeps working.
 
-Games made without an account are private to you. When you sign up or log in, they move to your account and the same AI connection keeps working.
+> No idea yet? Ask your AI: "Give me 5 fun mini game ideas."
 
-## Connect with an account
+## Going further: connect your AI tool with an account
+
 
 Sign up at **[www.xykao.com/developer](https://www.xykao.com/developer/)** (email, Google or GitHub). Then either use OAuth (web AIs) or create an API key under **API keys** (looks like `gk_…`, shown once).
 
@@ -197,7 +209,7 @@ npm test                 # unit + MCP tests against a fake site, no network
 AXIS_E2E_SITE=http://127.0.0.1:8502 AXIS_E2E_KEY_FILE=/path/to/key.txt node --test test/e2e.test.js
 ```
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). If this helps you ship a game, a ⭐ helps other developers find it.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). If this helped you turn an idea into a game, a ⭐ helps the next person find it.
 
 ## License
 
