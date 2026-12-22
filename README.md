@@ -3,6 +3,7 @@
 [![test](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-remote%20%2B%20stdio-6E56CF)](https://modelcontextprotocol.io)
+[![Glama score](https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp)
 [![Play games](https://img.shields.io/badge/play-www.xykao.com-ff6a00)](https://www.xykao.com)
 
 > **You imagine it. AI builds it.**
@@ -199,6 +200,10 @@ The full guide: `https://www.xykao.com/sdk/v1/README.md?lang=en` (Chinese: `?lan
 **Who can see my game before review?** Only you, through the preview link. Players see it after it is approved.
 
 **Can I update a live game?** Yes. Upload to the same game; the live version stays until the new one is approved.
+
+## On Glama
+
+Axis Arcade MCP is listed on [Glama](https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp). There you can browse its tools, check its quality score, and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ## Development
 

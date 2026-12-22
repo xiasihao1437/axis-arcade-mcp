@@ -3,6 +3,7 @@
 [![test](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/xiasihao1437/axis-arcade-mcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-remote%20%2B%20stdio-6E56CF)](https://modelcontextprotocol.io)
+[![Glama score](https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp)
 [![Play games](https://img.shields.io/badge/play-www.xykao.com-ff6a00)](https://www.xykao.com)
 
 > **你负责想象，AI 负责实现。**
@@ -199,6 +200,10 @@ Windows 上如果找不到 `npx`，改成 `"command": "cmd", "args": ["/c", "npx
 **审核前谁能看到我的游戏？** 只有你自己（通过预览链接）。审核通过后玩家才能看到。
 
 **上线后能更新吗？** 能。上传到同一个游戏，新版本审核通过前线上版本保持不变。
+
+## 在 Glama 上查看
+
+Axis Arcade MCP 已收录在 [Glama](https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp)：可以在那里浏览全部工具、查看质量评分，还能用 [MCP Inspector](https://glama.ai/mcp/inspector) 在线试用，不用先安装。
 
 ## 开发
 
