@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 // The stdio MCP server: get_game_sdk_template, validate_game_bundle,
 // submit_game_for_review, check_review_status and a few read-only pass-throughs.
 // stdout carries the protocol; diagnostics go to stderr (never the API key).
@@ -8,7 +9,7 @@ import { bundledTemplate, siteExample, siteGuide, writeFiles, isText, RULES_SUMM
 import { validateBundle, formatReport } from './validate.js';
 import { submitGame, reviewStatus } from './publish.js';
 
-export const VERSION = '0.1.0';
+export const VERSION = createRequire(import.meta.url)('../package.json').version;
 
 const text = (s) => ({ content: [{ type: 'text', text: s }] });
 const json = (v) => text(JSON.stringify(v, null, 2));
