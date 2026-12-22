@@ -15,11 +15,11 @@ grep -rnE 'gk_[A-Za-z0-9_]{16,}|github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{30,
 | Directory | Status |
 |---|---|
 | Glama | Listed automatically: https://glama.ai/mcp/servers/xiasihao1437/axis-arcade-mcp (badge + "On Glama" section in the README) |
-| punkpeye/awesome-mcp-servers | Branch `add-axis-arcade-mcp` on the fork `xiasihao1437/awesome-mcp-servers` (one line in Gaming). A fine-grained token cannot open a PR on someone else's repo: the owner clicks "Create pull request" on the compare page. |
-| Official MCP Registry | Not yet: `mcp-publisher login github` (device code, the owner approves on github.com) then `mcp-publisher publish` with `server.json`. |
-| punkpeye/awesome-remote-mcp-servers | After the Registry: entries need the Glama *connector* badge, which comes from the Registry entry. |
+| punkpeye/awesome-mcp-servers | PR #24352 open (2026-12-22). Branch `add-axis-arcade-mcp` on the fork `xiasihao1437/awesome-mcp-servers` (one line in Gaming). A fine-grained token cannot open a PR on someone else's repo: the owner clicks "Create pull request" on the compare page. |
+| Official MCP Registry | Published 2026-12-22: `io.github.xiasihao1437/axis-arcade-mcp` 0.2.0 (remote `https://www.xykao.com/mcp`). New version: bump `version` in `server.json`, then `mcp-publisher login github` (device code, the owner approves at github.com/login/device) and `mcp-publisher publish` (tool from github.com/modelcontextprotocol/registry releases). |
+| punkpeye/awesome-remote-mcp-servers | Waiting for Glama to create the connector page (https://glama.ai/mcp/connectors/io.github.xiasihao1437/axis-arcade-mcp, 404 on 12-22); entries need its badge. |
 | PulseMCP | Imports the official Registry: nothing to submit. |
-| Smithery, mcp.so | Web forms behind a GitHub login (they block scripts): the owner submits with the text below. |
+| Smithery, mcp.so | Not submitted (owner chose to skip for now: English web forms behind a GitHub login). Text below and in the main repo's `MCP提交文案.md`. |
 
 Text for web forms:
 
