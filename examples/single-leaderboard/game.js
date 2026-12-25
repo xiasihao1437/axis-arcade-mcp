@@ -34,6 +34,7 @@
   function start() {
     score = 0; lives = 3; stars = []; playing = true; ui.style.display = 'none'; hud.textContent = '0';
     GameSDK.gameStart();                     // 3. a round starts (= gameplayStart: playing now)
+    GameSDK.score(0);
   }
   function over() {
     playing = false;
@@ -58,7 +59,7 @@
       if (spawn <= 0) { spawn = Math.max(0.35, 1 - score / 60); stars.push({ x: 20 + Math.random() * (W - 40), y: -20, v: 140 + Math.random() * 120 + score * 4 }); }
       for (var i = stars.length - 1; i >= 0; i--) {
         var s = stars[i]; s.y += s.v * dt;
-        if (s.y > H - 50 && s.y < H - 20 && Math.abs(s.x - basket.x) < basket.w / 2) { stars.splice(i, 1); score++; hud.textContent = score; beep(880); }
+        if (s.y > H - 50 && s.y < H - 20 && Math.abs(s.x - basket.x) < basket.w / 2) { stars.splice(i, 1); score++; hud.textContent = score; GameSDK.score(score); beep(880); } // the current total on every change
         else if (s.y > H + 20) { stars.splice(i, 1); lives--; beep(220); if (lives <= 0) over(); }
       }
     }

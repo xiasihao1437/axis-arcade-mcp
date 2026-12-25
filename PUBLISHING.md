@@ -19,7 +19,7 @@ grep -rnE 'gk_[A-Za-z0-9_]{16,}|github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{30,
 | Official MCP Registry | Published 2026-12-22: `io.github.xiasihao1437/axis-arcade-mcp` 0.2.0 (remote `https://www.xykao.com/mcp`). New version: bump `version` in `server.json`, then `mcp-publisher login github` (device code, the owner approves at github.com/login/device) and `mcp-publisher publish` (tool from github.com/modelcontextprotocol/registry releases). |
 | punkpeye/awesome-remote-mcp-servers | Waiting for Glama to create the connector page (https://glama.ai/mcp/connectors/io.github.xiasihao1437/axis-arcade-mcp, 404 on 12-22); entries need its badge. |
 | PulseMCP | Imports the official Registry: nothing to submit. |
-| Smithery, mcp.so | Not submitted (owner chose to skip for now: English web forms behind a GitHub login). Text below and in the main repo's `MCP提交文案.md`. |
+| Smithery, mcp.so | Not submitted (owner chose to skip for now: English web forms behind a GitHub login). Text below and in the main repo's `dosc/archive/MCP提交文案.md`. |
 
 Text for web forms:
 

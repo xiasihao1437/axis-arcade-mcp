@@ -49,7 +49,7 @@ export async function submitGame(client, a, { log = () => {}, pollMs = 5000 } = 
   const confirms = a.confirm_terms === true && a.confirm_content === true ? { confirm_terms: true, confirm_content: true } : {};
 
   // 1. local check (same rules as the site)
-  const v = validateBundle(a.path, { englishFirst: a.english_first !== false });
+  const v = validateBundle(a.path, { englishFirst: a.english_first !== false, update: !!a.game_id });
   if (!v.ok) return { ok: false, stage: 'validate', error: 'The local check found errors; fix them and try again.', validation: formatReport(v) };
 
   // 2. the listing: arguments win over meta.json

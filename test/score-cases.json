@@ -1,0 +1,317 @@
+[
+ {
+  "name": "gameOver score, never reported",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "shorthand score",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver({ level, score, won })}"
+  }
+ },
+ {
+  "name": "submit by itself",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver(); GameSDK.leaderboard.submit(points)}"
+  }
+ },
+ {
+  "name": "auto() + gameOver score",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({ level: true });function end(){GameSDK.gameOver({score:s,level:l})}"
+  }
+ },
+ {
+  "name": "meta.json leaderboards",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver({score:s})}",
+   "meta.json": "{\"leaderboards\":{\"score\":\"desc\"}}"
+  }
+ },
+ {
+  "name": "lb.js board list through an alias",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});var LB = window.GameLB && window.GameLB.available ? window.GameLB : null; LB.setup({ boards: [{ id: 'default', name: { en: 'Best' } }, { id: 'time', order: 'sum' }] }); function end(){ LB.submit({ default: S.total, time: t }) }"
+  }
+ },
+ {
+  "name": "only a commented-out call",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});// GameSDK.score(n)\nfunction end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "reported",
+  "level": "ok",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function add(n){s+=n;GameSDK.score(s)} function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "alias",
+  "level": "ok",
+  "files": {
+   "game.js": "var sdk = window.GameSDK; sdk.init(); function add(n){ s+=n; sdk.score(s) } function end(){ sdk.gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "alias of an alias",
+  "level": "ok",
+  "files": {
+   "game.js": "var G = window.GameSDK; var SDK = demo ? null : G; function add(n){ SDK && SDK.score(s) } function end(){ SDK.gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "property alias, optional call",
+  "level": "ok",
+  "files": {
+   "game.js": "class Game { constructor(){ this.sdk = window.GameSDK } add(n){ this.sdk?.score?.(this.s) } end(){ this.sdk.gameOver({ score: this.s }) } }"
+  }
+ },
+ {
+  "name": "bracket access",
+  "level": "ok",
+  "files": {
+   "game.js": "var sdk=window.GameSDK;function add(){sdk['score'](s)}function end(){sdk.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "getter function",
+  "level": "ok",
+  "files": {
+   "game.js": "function sdk(){ return window.GameSDK } function add(){ sdk().score(s) } function end(){ sdk().gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "wrapper by name",
+  "level": "ok",
+  "files": {
+   "game.js": "function call(name){ var a=[].slice.call(arguments,1); if(window.GameSDK) GameSDK[name].apply(GameSDK,a) } function add(){ call('score', s) } function end(){ GameSDK.gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "minified, SDK passed as a parameter",
+  "level": "warn",
+  "files": {
+   "game.js": "!function(e,t){t.init();function n(){e.gameOver({score:r})}function o(){e.score(r)}}(window.GameSDK,1);GameSDK.gameOver({score:r})"
+  }
+ },
+ {
+  "name": "dynamic calls that can't be followed",
+  "level": "warn",
+  "files": {
+   "game.js": "function call(name,a){ GameSDK[name](a) } function end(){ GameSDK.gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "a method called score of something else",
+  "level": "warn",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});hud.score(5);function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "gameOver through a wrapper",
+  "level": "warn",
+  "files": {
+   "game.js": "function call(n,a){ try { GameSDK.event(n,a) } catch(e){} } function end(){ call('gameOver', { score: s }) }"
+  }
+ },
+ {
+  "name": "only at the end",
+  "level": "warn",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){ GameSDK.score(s); GameSDK.gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "reported on change, the round may end right there",
+  "level": "ok",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function add(){ s++; GameSDK.score(s); if (dead) { end() } } function end(){ GameSDK.gameOver({score:s}) }"
+  }
+ },
+ {
+  "name": "engine export",
+  "level": "warn",
+  "weak": true,
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "engine runtime file",
+  "level": "warn",
+  "files": {
+   "scripts/c3runtime.js": "GameSDK.gameOver({score:s})"
+  }
+ },
+ {
+  "name": "declared: auto live false",
+  "level": "ok",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({ score: 'desc', live: false });function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "declared: minified",
+  "level": "ok",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({score:'desc',live:!1});function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "declared: meta.json alone",
+  "level": "ok",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver({score:s})}",
+   "meta.json": "{\"leaderboards\":{\"live\":false}}"
+  }
+ },
+ {
+  "name": "declared: submit option",
+  "level": "ok",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.leaderboard.submit(s,{live:false})}"
+  }
+ },
+ {
+  "name": "declared, but the code adds up a score",
+  "level": "warn",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({ live: false });function hit(){score += 10}function end(){GameSDK.gameOver({score:score})}"
+  }
+ },
+ {
+  "name": "live: false elsewhere is no declaration",
+  "level": "error",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});var p={live:false};function end(){GameSDK.gameOver({score:s})}"
+  }
+ },
+ {
+  "name": "times: submit asc",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver({won:true});GameSDK.leaderboard.submit(t,{order:'asc'})}"
+  }
+ },
+ {
+  "name": "times: main board",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({ time: 'asc', main: 'time' });function end(){GameSDK.gameOver({score:s,won:true,time:t})}"
+  }
+ },
+ {
+  "name": "score asc",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({ score: 'asc' });function end(){GameSDK.gameOver({score:strokes})}"
+  }
+ },
+ {
+  "name": "lb.js list with asc",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameLB.setup({ boards: [{ id: 'default', order: 'asc', name: { en: 'Fastest' } }] }); function end(){ GameLB.submit({ default: t }) }"
+  }
+ },
+ {
+  "name": "wins only",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(w){GameSDK.gameOver({won:w});GameSDK.leaderboard.submit(1,{board:'wins',order:'sum'})}"
+  }
+ },
+ {
+  "name": "a win counted as one point",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(w){GameSDK.gameOver({score: w ? 1 : 0, won:w})}"
+  }
+ },
+ {
+  "name": "win total",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(w){GameSDK.gameOver({score: totalWins, won:w})}"
+  }
+ },
+ {
+  "name": "no leaderboard",
+  "level": "",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.gameOver()}"
+  }
+ },
+ {
+  "name": "no SDK",
+  "level": "",
+  "files": {
+   "game.js": "function gameOver(o){} gameOver({score:1})"
+  }
+ },
+ {
+  "name": "levels as the main board",
+  "level": "warn",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});GameSDK.leaderboard.auto({ level: true, main: 'level' });function end(){GameSDK.gameOver({level:l})}"
+  }
+ },
+ {
+  "name": "another desc board of its own",
+  "level": "warn",
+  "files": {
+   "game.js": "GameSDK.init().then(function(){GameSDK.ready()});function end(){GameSDK.leaderboard.submit(l,{board:'level'})}"
+  }
+ },
+ {
+  "name": "kit.js from the site",
+  "level": "ok",
+  "files": {
+   "index.html": "<script src=\"/sdk/v1/kit.js\"></script>",
+   "game.js": "Kit.run({ id: 'x', update: function (g) { g.add(1) } })"
+  }
+ },
+ {
+  "name": "kit.js copy that reports",
+  "level": "ok",
+  "files": {
+   "kit.js": "var SDK=window.GameSDK;Kit.run = function (def) { SDK.score(game.score) }",
+   "game.js": "Kit.run({ id: 'x' })"
+  }
+ },
+ {
+  "name": "old kit.js copy",
+  "level": "error",
+  "files": {
+   "kit.js": "var SDK=window.GameSDK;Kit.run = function (def) { SDK.gameOver({score:1}) }",
+   "game.js": "Kit.run({ id: 'x' })"
+  }
+ },
+ {
+  "name": "kit.js, lower is better",
+  "level": "",
+  "files": {
+   "index.html": "<script src=\"/sdk/v1/kit.js\"></script>",
+   "game.js": "Kit.run({ id: 'x', lowerIsBetter: true })"
+  }
+ },
+ {
+  "name": "loops over other objects are no dynamic SDK call",
+  "level": "error",
+  "files": {
+   "game.js": "var o = window.GameSDK; o.init(); for (var k in s) save[k] = o[k]; function end(){ o.gameOver({ score: hud.score() }) }"
+  }
+ }
+]

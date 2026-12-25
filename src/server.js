@@ -38,7 +38,7 @@ export function createServer({ env = process.env, client, log = (m) => process.s
   server.registerTool('get_game_sdk_template', {
     title: 'Game template + SDK rules',
     description:
-      `A ready HTML5 game template wired to ${site}'s GameSDK (init / ready / gameStart / gameOver, leaderboard.submit with guest log-in, ` +
+      `A ready HTML5 game template wired to ${site}'s GameSDK (init / ready / gameStart / score / gameOver, leaderboard.submit with guest log-in, ` +
       'pause / resume / mute, midgame + rewarded ads, saves, en / zh via ?lang=, layout that fits any window and phones sideways / upright), ' +
       'with meta.json, a 1280×720 cover and a 512×512 icon, plus the SDK rules (the site\'s current integration guide). ' +
       'Engines (Phaser 3/4, PixiJS 7/8, Three.js, howler, Matter) are hosted by the site at /sdk/engines/<engine>/<version>/ — load them from there, don\'t bundle them. ' +
@@ -85,18 +85,19 @@ export function createServer({ env = process.env, client, log = (m) => process.s
     title: 'Validate a game package',
     description:
       'Check a game folder or .zip locally before uploading, with the same rules as the site\'s upload check and automatic review: ' +
-      'entry index.html, no executables / server scripts, GameSDK included and called (init, ready, gameStart, pause, mute), no top.location / ' +
+      'entry index.html, no executables / server scripts, GameSDK included and called (init, ready, gameStart, pause, mute), GameSDK.score() on every score change when the game ranks a score, no top.location / ' +
       'crypto miners / other platforms\' ad SDKs, external scripts, absolute paths, size and file count, cover / icon sizes, meta.json ' +
       '(title / description in en + zh, controls, category). Returns a pass / warn / error list; errors block submitting.',
     inputSchema: {
       path: z.string().describe('Absolute path of the game folder or .zip'),
       english_first: z.boolean().optional().describe('The site is English-first (default true for www.xykao.com): title / description must be English'),
       require_sdk: z.boolean().optional().describe('A missing GameSDK is an error (default true)'),
+      update: z.boolean().optional().describe('true: a new version of a game that is already live (a live game that never reported its score only gets a reminder; default false = a new game)'),
       max_package_mb: z.number().optional().describe('The site\'s upload limit in MB, if known (get it from get_account on the site)'),
     },
     annotations: { readOnlyHint: true },
   }, wrap(async (a) => {
-    const r = validateBundle(a.path, { englishFirst: a.english_first, requireSDK: a.require_sdk, maxPackageMB: a.max_package_mb });
+    const r = validateBundle(a.path, { englishFirst: a.english_first, requireSDK: a.require_sdk, maxPackageMB: a.max_package_mb, update: a.update === true });
     const { meta, listing, ...rest } = r;
     return text(formatReport(r) + '\n\n' + JSON.stringify({ ok: rest.ok, errors: rest.errors, warnings: rest.warnings, entry: rest.entry, files: rest.files, bytes: rest.bytes, items: rest.items }, null, 2));
   }));

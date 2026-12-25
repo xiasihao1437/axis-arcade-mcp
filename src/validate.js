@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { listFolder, readZip } from './zip.js';
 import { imageSize } from './image.js';
+import { scanScore, scoreFinding, weakFile } from './scorelive.js';
 
 export const LIMITS = { warnMB: 50, warnFiles: 1500, maxFiles: 10000, maxUnpacked: 1 << 30 };
 
@@ -176,7 +177,7 @@ function clip(s, n) { s = String(s); return s.length > n ? s.slice(0, n) + '…'
 
 /**
  * Validate a game folder or zip.
- * opts: { englishFirst = true, requireSDK = true, maxPackageMB, warnMB, warnFiles }
+ * opts: { englishFirst = true, requireSDK = true, maxPackageMB, warnMB, warnFiles, update = false (a new version of an existing game) }
  * Returns { ok, errors, warnings, items: [{level, area, message}], meta, entry, files, bytes, summary }.
  */
 // Engines hosted by the site at /sdk/engines/<engine>/<version>/ (index: /sdk/engines/index.json).
@@ -398,6 +399,10 @@ export function validateBundle(p, opts = {}) {
   if (lbAny && !lbKit && !login) {
     add('warn', 'sdk', 'Uses leaderboards but never asks guests to log in: when submit / top return r.guest, show "Log in to get on the leaderboard" and call GameSDK.login(), or use the official /sdk/v1/lb.js');
   }
+  // the live score (scorelive.go): required for a new game that ranks a score
+  const metaText = metaFile && meta ? [{ path: 'meta.json', text: JSON.stringify(meta) }] : [];
+  const live = scoreFinding(scanScore([...code, ...metaText], files.some((f) => weakFile(f.name, f.size))), { update: opts.update === true });
+  if (live) add(live.level, 'sdk', live.message);
   const tagText = [meta?.category, ...(Array.isArray(meta?.tags) ? meta.tags : [])].filter(Boolean).join(' ');
   if (mp && !any(mpLeaveRe) && !any(mpCloseRe)) add('warn', 'sdk', "Uses multiplayer (GameSDK.mp) but doesn't handle a player leaving (room.on('leave') / 'close')");
   else if (mp) add('ok', 'sdk', 'Uses multiplayer (GameSDK.mp) and handles players leaving');

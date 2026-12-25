@@ -152,9 +152,10 @@ On Windows, if `npx` is not found, use `"command": "cmd", "args": ["/c", "npx", 
 
 1. **Make the game**: pure front end, `index.html` at the root, relative paths, fits any window, mouse + touch.
 2. **Add GameSDK**: `<script src="/sdk/v1/gamesdk.js"></script>` before your code, then
-   `GameSDK.init()` → `GameSDK.ready()` → `GameSDK.gameStart()` / `GameSDK.gameOver({ score, level, won, time })`,
+   `GameSDK.init()` → `GameSDK.ready()` → `GameSDK.gameStart()` / `GameSDK.score(currentTotal)` on every score change / `GameSDK.gameOver({ score, level, won, time })`,
    `GameSDK.on('pause' | 'resume' | 'mute' | 'unmute', …)`.
    - Leaderboards: `GameSDK.leaderboard.auto({ … })` once at start, report every round with `gameOver({ … })`, show boards with `/sdk/v1/lb.js` (`GameLB.setup({ button, result })`).
+   - Live score (required for new games whose main board is better when higher): `GameSDK.score(currentTotal)` on every change, the same number as in `gameOver`; the SDK throttles it. Players see "12 more to pass #3". No score during a round? Declare `GameSDK.leaderboard.auto({ …, live: false })`.
    - Multiplayer: the official lobby `/sdk/v1/lobby.js` (`GameLobby.setup({ max, onStart(room, info) })`, `GameLobby.open()`).
    - Saves: `GameSDK.data`; level funnel: `GameSDK.level.start / complete / fail`; ads: `GameSDK.showInterstitial()` / `GameSDK.showRewarded()`.
 3. **Package**: zip the folder, plus `cover.png` (16:9, 1280×720), screenshots, and the required `highlight.webm` (3–5 s of the best moments, about 480 px wide, no sound, ≤ 1 MB).

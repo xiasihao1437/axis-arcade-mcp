@@ -1,5 +1,5 @@
 // Star Dodger — a small but complete H5 game wired to GameSDK:
-// init / ready / gameStart / gameOver, leaderboard.submit (+ guest log-in),
+// init / ready / gameStart / score / gameOver, leaderboard.submit (+ guest log-in),
 // pause / resume / mute from the site, a midgame ad between rounds, an optional
 // rewarded revive, GameSDK.data saves, en / zh text (?lang=zh to test) and a
 // canvas that fits any window. Replace the gameplay, keep the SDK calls.
@@ -14,7 +14,7 @@
     var none = function (v) { return Promise.resolve(v); };
     window.GameSDK = {
       init: function () { return none({ lang: /^zh/i.test(stubLang) ? 'zh' : 'en', muted: false, inSite: false, device: { type: 'desktop', touch: 'ontouchstart' in window }, country: '' }); },
-      loading: function () {}, ready: function () {}, gameStart: function () {}, gameOver: function () {},
+      loading: function () {}, ready: function () {}, gameStart: function () {}, score: function () {}, gameOver: function () {},
       gameplayStart: function () {}, gameplayStop: function () {},
       requestAd: function (k, cb) { var r = { shown: false, rewarded: false, error: 'unavailable' }; if (cb && cb.adError) cb.adError({ code: 'unavailable' }); return none(r); },
       adsAvailable: function () { return none(false); },
@@ -132,6 +132,7 @@
     state = 'play';
     showPanel();
     GameSDK.gameStart();                       // a round starts (also means "playing")
+    GameSDK.score(0);                          // the live score starts at 0
   }
 
   function endRound() {
@@ -193,6 +194,7 @@
   function update(dt) {
     time += dt; score += dt * 10;
     $('score').textContent = Math.floor(score);
+    GameSDK.score(Math.floor(score));          // the current total on every change ("12 more to pass #3"); the SDK throttles
     // steering: keys, or follow the pointer / finger
     var speed = W * 0.9, dir = 0;
     if (keys.arrowleft || keys.a) dir -= 1;

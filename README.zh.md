@@ -152,9 +152,10 @@ Windows 上如果找不到 `npx`，改成 `"command": "cmd", "args": ["/c", "npx
 
 1. **做游戏**：纯前端，`index.html` 在根目录，相对路径，适配任意窗口，支持鼠标和触屏。
 2. **接 GameSDK**：在自己的代码前引入 `<script src="/sdk/v1/gamesdk.js"></script>`，然后
-   `GameSDK.init()` → `GameSDK.ready()` → `GameSDK.gameStart()` / `GameSDK.gameOver({ score, level, won, time })`，
+   `GameSDK.init()` → `GameSDK.ready()` → `GameSDK.gameStart()` / 分数每次变化 `GameSDK.score(当前总分)` / `GameSDK.gameOver({ score, level, won, time })`，
    `GameSDK.on('pause' | 'resume' | 'mute' | 'unmute', …)`。
    - 排行榜：开始时调用一次 `GameSDK.leaderboard.auto({ … })`，每局用 `gameOver({ … })` 上报，用 `/sdk/v1/lb.js`（`GameLB.setup({ button, result })`）显示榜单。
+   - 局中实时分数（主榜单越高越好的新游戏必须）：分数每次变化都调用 `GameSDK.score(当前总分)`，和 `gameOver` 报的是同一个数，SDK 自动节流；玩家会看到“再得 12 分超过第 3 名”。局中没有分数就声明 `GameSDK.leaderboard.auto({ …, live: false })`。
    - 多人：官方大厅 `/sdk/v1/lobby.js`（`GameLobby.setup({ max, onStart(room, info) })`、`GameLobby.open()`）。
    - 存档 `GameSDK.data`；关卡漏斗 `GameSDK.level.start / complete / fail`；广告 `GameSDK.showInterstitial()` / `GameSDK.showRewarded()`。
 3. **打包**：压缩文件夹，另备 `cover.png`（16:9，1280×720）、截图，以及必需的 `highlight.webm`（3～5 秒最精彩片段，约 480 像素宽，无声，≤ 1 MB）。

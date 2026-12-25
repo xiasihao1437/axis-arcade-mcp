@@ -1,6 +1,6 @@
 {
   "name": "axis-arcade-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MCP server for Axis Arcade (www.xykao.com): AI coding tools (Claude, Cursor, Trae, Gemini CLI, Codex …) build an HTML5 game with GameSDK (leaderboards, multiplayer, saves), check it, upload it and publish it.",
   "type": "module",
   "bin": {
